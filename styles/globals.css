@@ -1,0 +1,126 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  /* Dark theme (default) */
+  --base: 5 5 5;
+  --fg: 232 232 232;
+  --card: 7 7 7;
+  --glass-bg: 255 255 255;
+  --glass-bg-alpha: 0.05;
+  --glass-border: 255 255 255;
+  --glass-border-alpha: 0.1;
+}
+
+html.light {
+  --base: 244 246 244;
+  --fg: 18 26 18;
+  --card: 255 255 255;
+  --glass-bg: 0 0 0;
+  --glass-bg-alpha: 0.04;
+  --glass-border: 0 0 0;
+  --glass-border-alpha: 0.1;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: rgb(var(--base));
+  color: rgb(var(--fg));
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Custom scrollbar — neon cyber-dark */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+::-webkit-scrollbar-thumb {
+  background: #1c2710;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2c3d17;
+}
+
+@layer components {
+  .glass {
+    @apply backdrop-blur-xl;
+    background: rgb(var(--glass-bg) / var(--glass-bg-alpha));
+    border: 1px solid rgb(var(--glass-border) / var(--glass-border-alpha));
+  }
+
+  .neon-text {
+    color: #8dff00;
+    text-shadow: 0 0 22px rgba(141, 255, 0, 0.55);
+  }
+
+  /* Heavy condensed display look for headings */
+  .display {
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 0.95;
+  }
+
+  .input {
+    @apply w-full rounded-2xl border border-fg/10 bg-fg/5 px-4 py-3 text-sm text-fg placeholder-fg/40 outline-none transition-colors;
+  }
+  .input:focus {
+    @apply border-neon/60;
+    box-shadow: 0 0 0 1px rgba(141, 255, 0, 0.4);
+  }
+
+  /* Filled neon button — primary CTA (Book Inspection) */
+  .btn-neon {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-neon px-6 py-3 text-sm font-semibold text-black transition-all duration-300;
+    box-shadow: 0 0 0 1px rgba(141, 255, 0, 0.6), 0 0 30px rgba(141, 255, 0, 0.35);
+  }
+  .btn-neon:hover {
+    box-shadow: 0 0 0 1px rgba(141, 255, 0, 0.9), 0 0 48px rgba(141, 255, 0, 0.6);
+    transform: translateY(-2px);
+  }
+
+  /* Outline button — white label, neon border (Get a Quote) */
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-transparent px-6 py-3 text-sm font-semibold text-fg transition-all duration-300;
+    border: 1px solid rgba(141, 255, 0, 0.55);
+    box-shadow: 0 0 18px rgba(141, 255, 0, 0.12);
+  }
+  .btn-outline:hover {
+    background: rgba(141, 255, 0, 0.08);
+    border-color: rgba(141, 255, 0, 0.9);
+    box-shadow: 0 0 30px rgba(141, 255, 0, 0.35);
+    transform: translateY(-2px);
+  }
+
+  /* Outline button — neon label (Our Services) */
+  .btn-outline-neon {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-transparent px-6 py-3 text-sm font-semibold transition-all duration-300;
+    color: #8dff00;
+    border: 1px solid rgba(141, 255, 0, 0.55);
+    box-shadow: 0 0 18px rgba(141, 255, 0, 0.12);
+  }
+  .btn-outline-neon:hover {
+    background: rgba(141, 255, 0, 0.08);
+    border-color: rgba(141, 255, 0, 0.9);
+    box-shadow: 0 0 30px rgba(141, 255, 0, 0.4);
+    transform: translateY(-2px);
+  }
+}
+
+@layer utilities {
+  /* Faint repeating brand watermark */
+  .watermark {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='120' viewBox='0 0 360 120'%3E%3Ctext x='10' y='40' fill='%23ffffff' fill-opacity='0.022' font-family='Inter, sans-serif' font-size='22' font-weight='700'%3EJNJ Fumigation Service%3C/text%3E%3Ctext x='120' y='95' fill='%23ffffff' fill-opacity='0.022' font-family='Inter, sans-serif' font-size='22' font-weight='700'%3EJNJ Fumigation%3C/text%3E%3C/svg%3E");
+    background-repeat: repeat;
+  }
+}
